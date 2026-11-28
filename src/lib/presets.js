@@ -139,6 +139,7 @@ const welcome = {
   title: '🛸 welcome to 0G (zero gravity) ✧',
   description: '˚ ✦ hey {user}! step out of heavy gravity and float in at whatever speed feels right today.',
   color: 0x4ea8de,
+  thumbnail: 'https://cdn.jsdelivr.net/gh/julsteretsluj/flightdirector@main/assets/welcome-thumbnail.png',
   timestamp: true,
   footer: { text: '˚ ✧ 0G (Zero Gravity) ・ Flight Director ・ zero pressure, zero masking ✧ ˚' },
   ping: true,
