@@ -179,6 +179,7 @@ const leave = {
   title: '˚ ✦ drifted out of orbit ✧',
   description: '**{username}** has left **0G (Zero Gravity)**.\n✧ wishing you low stress, plenty of spoons, and gentle days ahead.',
   color: 0xbea9ff,
+  thumbnail: 'https://cdn.jsdelivr.net/gh/julsteretsluj/flightdirector@main/assets/leave-thumbnail.png',
   timestamp: true,
   footer: { text: '˚ ✧ 0G (Zero Gravity) ・ Flight Director ・ calm skies ahead ✧ ˚' },
   fields: [

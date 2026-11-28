@@ -235,7 +235,7 @@ for (const [name, payload] of Object.entries(presets)) {
     assert(payload.description.includes('{username}'), 'leave names them in lowercase');
     assert(payload.fields.length === 2, 'leave has two notes');
     assert(payload.author.name === '✧ 0G・ORBIT LOG ✧', 'leave author');
-    assert(!payload.thumbnail && !payload.image, 'leave stays a compact card');
+    assert(payload.thumbnail.endsWith('/assets/leave-thumbnail.png') && !payload.image, 'leave thumbnail without a banner');
   }
   if (name === 'welcome') {
     assert(payload.ping === true && payload.timestamp === true, 'welcome pings and stamps the join');
