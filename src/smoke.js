@@ -229,7 +229,14 @@ for (const [name, payload] of Object.entries(presets)) {
     payload.footer?.text,
     ...(payload.fields || []).flatMap((field) => [field.name, field.value]),
   ].join('\n');
-  if (name !== 'welcome') assert(!/[A-Z]/.test(text), `${name} stays lowercase`);
+  if (name !== 'welcome' && name !== 'leave') assert(!/[A-Z]/.test(text), `${name} stays lowercase`);
+  if (name === 'leave') {
+    assert(payload.timestamp === true && payload.color === 0xbea9ff, 'leave stamps the departure');
+    assert(payload.description.includes('{username}'), 'leave names them in lowercase');
+    assert(payload.fields.length === 2, 'leave has two notes');
+    assert(payload.author.name === '✧ 0G・ORBIT LOG ✧', 'leave author');
+    assert(!payload.thumbnail && !payload.image, 'leave stays a compact card');
+  }
   if (name === 'welcome') {
     assert(payload.ping === true && payload.timestamp === true, 'welcome pings and stamps the join');
     assert(!payload.title.includes('{user}') && payload.description.includes('{user}'), 'welcome names them in the greeting');
@@ -304,7 +311,9 @@ assert(later.lifetime_ms === econ.DAY - econ.HOUR, 'pet tick');
 assert(econ.applyActivity('feed', { ...pet, food: 0, happiness: 80 }, null).error, 'feed needs food');
 assert(templates.fillTemplate('hi {user_name}', { userName: 'Jay' }) === 'hi Jay', 'template');
 assert(templates.fillTemplate('{username} {user}', { userName: 'Jules', user: '<@1>' }) === 'jules <@1>', 'lowercase username');
-assert(templates.fillPayload(presets.leave, { userName: 'Jules' }).title === '🌌 jules has drifted out of orbit', 'leave name');
+const left = templates.fillPayload(presets.leave, { userName: 'Jules' });
+assert(left.description.startsWith('**jules** has left **0G (Zero Gravity)**.'), 'leave name');
+assert(left.title === '˚ ✦ drifted out of orbit ✧', 'leave title');
 db.createEmbed('guild', 'welcome', presets.welcome, 'owner');
 const welcomed = templates.renderFilled('guild', '{embed:welcome}', { user: '<@1>', userName: 'Jules' });
 assert(welcomed.content === '<@1>', 'welcome ping is outside the embed');

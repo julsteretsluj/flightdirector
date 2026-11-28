@@ -175,10 +175,22 @@ const welcome = {
 };
 
 const leave = {
-  title: '🌌 {username} has drifted out of orbit',
-  description: 'wishing you calm skies, plenty of spoons, and good rest wherever your next stop is.',
-  color: NIGHT,
-  footer: { text: '0g · calm skies' },
+  author: { name: '✧ 0G・ORBIT LOG ✧' },
+  title: '˚ ✦ drifted out of orbit ✧',
+  description: '**{username}** has left **0G (Zero Gravity)**.\n✧ wishing you low stress, plenty of spoons, and gentle days ahead.',
+  color: 0xbea9ff,
+  timestamp: true,
+  footer: { text: '˚ ✧ 0G (Zero Gravity) ・ Flight Director ・ calm skies ahead ✧ ˚' },
+  fields: [
+    {
+      name: '✦ zero guilt',
+      value: 'burnout, shifting needs, overwhelm, or changing orbits happen—no hard feelings ever.',
+    },
+    {
+      name: '✦ safe travels',
+      value: 'wishing you gentle days, good rest, and plenty of spoons wherever you float next.',
+    },
+  ],
 };
 
 const presets = { rules, map, welcome, leave };
