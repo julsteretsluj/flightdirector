@@ -229,8 +229,13 @@ for (const [name, payload] of Object.entries(presets)) {
     payload.footer?.text,
     ...(payload.fields || []).flatMap((field) => [field.name, field.value]),
   ].join('\n');
-  assert(!/[A-Z]/.test(text), `${name} stays lowercase`);
-  if (name === 'welcome') assert(payload.ping === true && !payload.title.includes('{user}'), 'welcome pings outside the embed');
+  if (name !== 'welcome') assert(!/[A-Z]/.test(text), `${name} stays lowercase`);
+  if (name === 'welcome') {
+    assert(payload.ping === true && payload.timestamp === true, 'welcome pings and stamps the join');
+    assert(!payload.title.includes('{user}') && payload.description.includes('{user}'), 'welcome names them in the greeting');
+    assert(payload.fields.length === 4 && payload.color === 0x4ea8de, 'welcome sections and color');
+    assert(payload.author.name === '✧ 0G・MISSION CONTROL ✧', 'welcome author');
+  }
   assert(payloadLength(payload) <= 6000, `${name} embed size`);
   assert((payload.fields || []).length <= 25, `${name} field count`);
   for (const field of payload.fields || []) {
@@ -302,7 +307,10 @@ db.createEmbed('guild', 'welcome', presets.welcome, 'owner');
 const welcomed = templates.renderFilled('guild', '{embed:welcome}', { user: '<@1>', userName: 'Jules' });
 assert(welcomed.content === '<@1>', 'welcome ping is outside the embed');
 assert(!welcomed.embeds[0].data.title.includes('<@'), 'welcome title has no mention');
-assert(!/[A-Z]/.test(`${welcomed.embeds[0].data.title}\n${welcomed.embeds[0].data.description}`), 'welcome stays lowercase');
+assert(welcomed.embeds[0].data.description.includes('hey <@1>!'), 'welcome greeting names them');
+assert(welcomed.embeds[0].data.author.name === '✧ 0G・MISSION CONTROL ✧', 'welcome author renders');
+assert(welcomed.embeds[0].data.fields.length === 4, 'welcome has four sections');
+assert(welcomed.embeds[0].data.timestamp, 'welcome shows the join time');
 db.deleteEmbed('guild', 'welcome');
 assert(templates.splitEmbedToken('hello {embed:welcome}').embedName === 'welcome', 'embed token');
 

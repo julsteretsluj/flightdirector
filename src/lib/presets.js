@@ -135,20 +135,41 @@ const map = {
 };
 
 const welcome = {
-  title: '🛸 welcome to 0g (zero gravity)',
-  description: [
-    'step out of heavy gravity and float in at your own pace. whether you\'re here to infodump, body-double, or hang out low-key.',
-    '',
-    '• **rules & boundaries:** `#📜・flight-manual`',
-    '• **roles & opt-in spaces:** `#🪪・crew-manifest`',
-    '• **optional intros:** `#🧑‍🚀・boarding-pass` *(zero pressure!)*',
-    '• **low-energy space:** `#🌑・low-gravity`',
-    '',
-    'need help or have a question? reach out in `#📬・control-tower`.',
-  ].join('\n'),
-  color: NIGHT,
-  footer: { text: '0g · arrive at your own pace' },
+  author: { name: '✧ 0G・MISSION CONTROL ✧' },
+  title: '🛸 welcome to 0G (zero gravity) ✧',
+  description: '˚ ✦ hey {user}! step out of heavy gravity and float in at whatever speed feels right today.',
+  color: 0x4ea8de,
+  timestamp: true,
+  footer: { text: '˚ ✧ 0G (Zero Gravity) ・ Flight Director ・ zero pressure, zero masking ✧ ˚' },
   ping: true,
+  fields: [
+    {
+      name: '✦ 01 ・ quick start',
+      value: [
+        '• **rules & boundaries** → `#📜・flight-manual`',
+        '• **roles & opt-in spaces** → `#🪪・crew-manifest`',
+        '• **optional intros** → `#🧑‍🚀・boarding-pass` *(zero pressure!)*',
+      ].join('\n'),
+    },
+    {
+      name: '✦ 02 ・ low-pressure & unmasking',
+      value: [
+        '• **low-energy & quiet** → `#🌑・low-gravity` & `🤫・Silent Pod`',
+        '• **hyperfixations & deep dives** → `#📡・infodump-relay`',
+      ].join('\n'),
+    },
+    {
+      name: '✦ 03 ・ sensory & comms care',
+      value: [
+        '• **tone tags & clarity** → `/j`, `/gen`, `/lh`, `/srs` encouraged',
+        '• **sensory safety** → use `||spoilers||` & `CW`; no diagnosis gatekeeping',
+      ].join('\n'),
+    },
+    {
+      name: '✦ 04 ・ private support & tickets',
+      value: '• **questions, feedback & mod help** → open a private ticket in `#📬・control-tower`',
+    },
+  ],
 };
 
 const leave = {
