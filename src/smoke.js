@@ -236,6 +236,7 @@ for (const [name, payload] of Object.entries(presets)) {
     assert(payload.fields.length === 4 && payload.color === 0x4ea8de, 'welcome sections and color');
     assert(payload.author.name === '✧ 0G・MISSION CONTROL ✧', 'welcome author');
     assert(payload.thumbnail.endsWith('/assets/welcome-thumbnail.png'), 'welcome thumbnail');
+    assert(payload.image.endsWith('/assets/welcome-banner.png'), 'welcome banner');
   }
   assert(payloadLength(payload) <= 6000, `${name} embed size`);
   assert((payload.fields || []).length <= 25, `${name} field count`);
@@ -313,6 +314,7 @@ assert(welcomed.embeds[0].data.author.name === '✧ 0G・MISSION CONTROL ✧', '
 assert(welcomed.embeds[0].data.fields.length === 4, 'welcome has four sections');
 assert(welcomed.embeds[0].data.timestamp, 'welcome shows the join time');
 assert(welcomed.embeds[0].data.thumbnail.url.endsWith('/assets/welcome-thumbnail.png'), 'welcome thumbnail renders');
+assert(welcomed.embeds[0].data.image.url.endsWith('/assets/welcome-banner.png'), 'welcome banner renders');
 db.deleteEmbed('guild', 'welcome');
 assert(templates.splitEmbedToken('hello {embed:welcome}').embedName === 'welcome', 'embed token');
 
